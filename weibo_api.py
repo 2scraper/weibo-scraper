@@ -110,7 +110,7 @@ def mask_secrets(text: str) -> str:
     if not text:
         return text
     out = _SECRET_RE.sub(lambda m: f"{m.group(1)}=***", str(text))
-    out = _PROXY_CRED_RE.sub(lambda m: f"://{m.group(1)}:***@", out)
+    out = _PROXY_CRED_RE.sub(lambda m: "://***:***@", out)
     return out
 
 
