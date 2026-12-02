@@ -2315,6 +2315,8 @@ def test_masking_is_global_and_keeps_host_and_port():
        "every occurrence is masked, not just the first")
     got = W.mask_secrets("http://user:secret@1.2.3.4:8080/x")
     check("secret" not in got, "a proxy password is masked")
+    check("user" not in got.split("@")[0],
+          "the proxy LOGIN is masked too: it names the account")
     check("1.2.3.4:8080" in got,
           "host and port are KEPT — which exit a run used is the point of "
           "the log and is not the secret")
